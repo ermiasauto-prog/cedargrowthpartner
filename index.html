@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cedar Growth Partners — LinkedIn Outreach at Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1628;
+    --navy-mid: #112240;
+    --gold: #C9A84C;
+    --gold-light: #e8c96e;
+    --white: #FFFFFF;
+    --gray: #8892a4;
+    --green: #2ecc71;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    padding:20px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(11,22,40,0.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(201,168,76,0.15);
+  }
+  .logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .logo-mark {
+    width:42px; height:42px; background:var(--gold);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    display:flex; align-items:center; justify-content:center; position:relative; flex-shrink:0;
+  }
+  .logo-mark::after { content:'C'; font-family:'Playfair Display',serif; font-weight:900; font-size:18px; color:var(--navy); position:absolute; }
+  .logo-text { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--white); letter-spacing:.02em; line-height:1.2; }
+  .logo-text span { color:var(--gold); display:block; font-size:10px; font-family:'DM Sans',sans-serif; font-weight:400; letter-spacing:.15em; text-transform:uppercase; }
+  nav ul { list-style:none; display:flex; gap:36px; }
+  nav ul a { color:var(--gray); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:.03em; transition:color .2s; }
+  nav ul a:hover { color:var(--gold); }
+  .nav-cta { background:var(--gold); color:var(--navy) !important; padding:10px 24px; border-radius:4px; font-weight:600 !important; }
+  .nav-cta:hover { background:var(--gold-light) !important; }
+
+  /* HERO */
+  .hero { min-height:100vh; display:flex; align-items:center; padding:120px 60px 80px; position:relative; overflow:hidden; }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,168,76,.07) 0%,transparent 60%),
+               radial-gradient(ellipse 40% 40% at 10% 80%,rgba(17,34,64,.8) 0%,transparent 60%);
+  }
+  .hero-grid {
+    position:absolute; inset:0; opacity:.035;
+    background-image:linear-gradient(rgba(201,168,76,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.6) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-content { position:relative; max-width:800px; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.3);
+    padding:6px 16px; border-radius:100px;
+    font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:32px;
+    animation:fadeUp .6s ease both;
+  }
+  .hero-tag::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  h1 { font-family:'Playfair Display',serif; font-size:clamp(40px,5.5vw,70px); font-weight:900; line-height:1.08; letter-spacing:-.02em; margin-bottom:24px; animation:fadeUp .7s .1s ease both; }
+  h1 em { font-style:normal; color:var(--gold); }
+  .hero-sub { font-size:18px; line-height:1.75; color:rgba(255,255,255,.62); max-width:600px; margin-bottom:48px; font-weight:300; animation:fadeUp .7s .2s ease both; }
+  .hero-actions { display:flex; gap:16px; flex-wrap:wrap; animation:fadeUp .7s .3s ease both; }
+  .btn-primary { background:var(--gold); color:var(--navy); padding:16px 36px; border-radius:4px; font-weight:700; font-size:15px; text-decoration:none; letter-spacing:.03em; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,168,76,.3); }
+  .btn-ghost { border:1px solid rgba(255,255,255,.2); color:var(--white); padding:16px 36px; border-radius:4px; font-weight:500; font-size:15px; text-decoration:none; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+  .hero-stats { display:flex; gap:48px; margin-top:72px; padding-top:40px; border-top:1px solid rgba(255,255,255,.08); animation:fadeUp .7s .4s ease both; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:var(--gold); display:block; }
+  .stat-label { font-size:13px; color:var(--gray); text-transform:uppercase; letter-spacing:.08em; margin-top:4px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTIONS */
+  section { padding:100px 60px; }
+  .section-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+  h2 { font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,52px); font-weight:900; line-height:1.1; letter-spacing:-.02em; margin-bottom:20px; }
+  h2 em { font-style:normal; color:var(--gold); }
+  .section-sub { font-size:17px; color:rgba(255,255,255,.55); max-width:540px; line-height:1.75; font-weight:300; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background:rgba(201,168,76,.05);
+    border-top:1px solid rgba(201,168,76,.12); border-bottom:1px solid rgba(201,168,76,.12);
+    padding:20px 60px; display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap;
+  }
+  .trust-item { font-size:12px; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.1em; display:flex; align-items:center; gap:8px; }
+  .trust-item::before { content:'✓'; color:var(--gold); font-size:13px; }
+
+  /* HOW IT WORKS */
+  .how { background:var(--navy-mid); }
+  .how-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; margin-top:64px; }
+  .steps { display:flex; flex-direction:column; }
+  .step { display:flex; gap:24px; padding:28px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+  .step-num { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:rgba(201,168,76,.15); line-height:1; min-width:60px; flex-shrink:0; }
+  .step-content h3 { font-size:18px; font-weight:600; margin-bottom:8px; }
+  .step-content p { font-size:14px; color:var(--gray); line-height:1.75; }
+  .system-box { background:linear-gradient(135deg,rgba(201,168,76,.08) 0%,rgba(17,34,64,.5) 100%); border:1px solid rgba(201,168,76,.2); border-radius:12px; padding:40px; }
+  .system-title { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; margin-bottom:32px; }
+  .system-metric { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+  .system-metric:last-of-type { border-bottom:none; }
+  .metric-label { font-size:13px; color:var(--gray); text-transform:uppercase; letter-spacing:.08em; }
+  .metric-val { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--gold); }
+  .badge { display:inline-flex; align-items:center; gap:6px; background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.3); color:var(--green); padding:6px 14px; border-radius:100px; font-size:11px; font-weight:600; letter-spacing:.05em; margin-top:24px; }
+  .badge::before { content:''; width:5px; height:5px; background:var(--green); border-radius:50%; }
+
+  /* SERVICES */
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:64px; }
+  .service-card { background:var(--navy-mid); border:1px solid rgba(255,255,255,.07); border-radius:8px; padding:36px 32px; transition:all .3s; position:relative; overflow:hidden; }
+  .service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .3s; }
+  .service-card:hover { border-color:rgba(201,168,76,.2); transform:translateY(-4px); }
+  .service-card:hover::before { transform:scaleX(1); }
+  .service-icon { width:48px; height:48px; background:rgba(201,168,76,.1); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:22px; }
+  .service-card h3 { font-size:18px; font-weight:600; margin-bottom:12px; }
+  .service-card p { font-size:14px; color:var(--gray); line-height:1.75; }
+
+  /* CASE STUDIES */
+  .case-studies { background:var(--navy-mid); }
+  .cs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:32px; margin-top:8px; }
+  .cs-card-wide { grid-column:1/-1; }
+  .cs-card { background:var(--navy); border:1px solid rgba(255,255,255,.08); border-radius:12px; overflow:hidden; transition:border-color .3s; }
+  .cs-card:hover { border-color:rgba(201,168,76,.3); }
+  .cs-header { padding:32px 36px 24px; border-bottom:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  .cs-client { font-size:12px; color:var(--gray); text-transform:uppercase; letter-spacing:.12em; margin-bottom:6px; }
+  .cs-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; line-height:1.25; }
+  .cs-industry { background:rgba(201,168,76,.1); border:1px solid rgba(201,168,76,.2); color:var(--gold); padding:5px 12px; border-radius:100px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; flex-shrink:0; }
+  .cs-body { padding:28px 36px; }
+  .cs-overview { font-size:14px; color:rgba(255,255,255,.6); line-height:1.8; margin-bottom:28px; }
+  .cs-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.07); border-radius:8px; overflow:hidden; margin-bottom:28px; }
+  .cs-card-wide .cs-kpis { grid-template-columns:repeat(5,1fr); }
+  .kpi { background:var(--navy); padding:20px 16px; text-align:center; }
+  .kpi-val { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--gold); display:block; }
+  .kpi-label { font-size:11px; color:var(--gray); text-transform:uppercase; letter-spacing:.07em; margin-top:4px; display:block; }
+  .cs-timeline { margin-bottom:24px; }
+  .cs-timeline h4 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--gray); margin-bottom:14px; }
+  .timeline-row { display:flex; gap:12px; align-items:flex-start; margin-bottom:10px; }
+  .tl-week { font-size:11px; color:var(--gold); font-weight:600; min-width:72px; padding-top:2px; }
+  .tl-text { font-size:13px; color:rgba(255,255,255,.6); line-height:1.65; }
+  .cs-quote { background:rgba(201,168,76,.05); border-left:3px solid var(--gold); padding:16px 20px; border-radius:0 6px 6px 0; margin-top:20px; }
+  .cs-quote p { font-size:14px; color:rgba(255,255,255,.75); line-height:1.75; font-style:italic; }
+  .cs-quote cite { font-size:12px; color:var(--gray); font-style:normal; display:block; margin-top:8px; }
+
+  /* DIFF */
+  .diff-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:rgba(255,255,255,.05); border-radius:12px; overflow:hidden; margin-top:64px; }
+  .diff-item { background:var(--navy); padding:40px; }
+  .diff-item h3 { font-size:19px; font-weight:600; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+  .diff-item h3 span { font-family:'Playfair Display',serif; font-size:28px; color:var(--gold); }
+  .diff-item p { font-size:14px; color:var(--gray); line-height:1.8; }
+
+  /* PROCESS */
+  .process { background:var(--navy-mid); }
+  .process-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:64px; position:relative; }
+  .process-steps::before { content:''; position:absolute; top:28px; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.25; }
+  .ps-item { text-align:center; padding:0 16px; position:relative; }
+  .ps-dot { width:56px; height:56px; border:2px solid rgba(201,168,76,.35); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--gold); background:var(--navy-mid); position:relative; z-index:1; transition:all .3s; }
+  .ps-item:hover .ps-dot { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+  .ps-item h4 { font-size:14px; font-weight:600; margin-bottom:8px; }
+  .ps-item p { font-size:12px; color:var(--gray); line-height:1.65; }
+
+  /* CTA */
+  .cta-section { text-align:center; padding:120px 60px; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:600px; background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%); pointer-events:none; }
+  .cta-section h2,.cta-section .section-sub { position:relative; }
+  .cta-section .section-sub { margin:0 auto 48px; }
+  .cta-form { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; }
+  .cta-form input { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); border-radius:4px; padding:14px 20px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:15px; width:260px; outline:none; transition:border-color .2s; }
+  .cta-form input:focus { border-color:var(--gold); }
+  .cta-form input::placeholder { color:var(--gray); }
+
+  /* FOOTER */
+  footer { background:#070f1c; padding:48px 60px; border-top:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-between; align-items:center; }
+  footer p { font-size:13px; color:var(--gray); }
+  footer a { color:var(--gray); text-decoration:none; font-size:13px; transition:color .2s; }
+  footer a:hover { color:var(--gold); }
+  .footer-links { display:flex; gap:28px; }
+
+  /* HAMBURGER */
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; background:none; border:none; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; transition:all .3s; }
+  .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity:0; }
+  .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  /* TABLET */
+  @media(max-width:960px){
+    nav { padding:16px 24px; }
+    nav ul { display:none; }
+    .hamburger { display:flex; }
+    section { padding:72px 24px; }
+    .hero { padding:110px 24px 64px; }
+    .how-grid,.diff-grid { grid-template-columns:1fr; gap:40px; }
+    .cs-grid { grid-template-columns:1fr; }
+    .cs-card-wide { grid-column:auto; }
+    .cs-kpis,.cs-card-wide .cs-kpis { grid-template-columns:repeat(2,1fr); }
+    .services-grid { grid-template-columns:1fr 1fr; }
+    .process-steps { grid-template-columns:1fr 1fr; gap:32px; }
+    .process-steps::before { display:none; }
+    .hero-stats { flex-wrap:wrap; gap:24px; }
+    .trust-bar { flex-wrap:wrap; gap:14px; padding:16px 24px; }
+    footer { flex-direction:column; gap:16px; text-align:center; }
+    .footer-links { flex-wrap:wrap; justify-content:center; }
+    .cta-form { flex-direction:column; align-items:center; }
+    .cta-form input { width:100%; max-width:400px; }
+  }
+
+  /* MOBILE */
+  @media(max-width:600px){
+    nav { padding:14px 20px; }
+
+    /* Mobile slide-down menu */
+    nav ul {
+      display:none;
+      position:fixed; top:65px; left:0; right:0;
+      background:rgba(11,22,40,0.98);
+      backdrop-filter:blur(16px);
+      flex-direction:column; gap:0;
+      border-bottom:1px solid rgba(201,168,76,0.15);
+      z-index:99;
+    }
+    nav ul.mobile-open { display:flex; }
+    nav ul li { border-bottom:1px solid rgba(255,255,255,0.06); }
+    nav ul a {
+      display:block; padding:16px 24px;
+      font-size:16px; color:var(--white);
+    }
+    nav ul a:hover { background:rgba(201,168,76,0.08); color:var(--gold); }
+    .nav-cta {
+      margin:12px 20px 20px;
+      display:block; text-align:center;
+      padding:14px 20px !important;
+      border-radius:4px;
+    }
+
+    section { padding:60px 20px; }
+    .hero { padding:100px 20px 56px; }
+
+    h1 { font-size:36px; line-height:1.1; }
+    h2 { font-size:28px; }
+    .hero-sub { font-size:16px; }
+    .section-sub { font-size:15px; }
+
+    .hero-tag { font-size:10px; letter-spacing:.08em; padding:5px 12px; }
+
+    .hero-actions { flex-direction:column; gap:12px; }
+    .btn-primary, .btn-ghost { width:100%; justify-content:center; padding:15px 24px; font-size:15px; }
+
+    .hero-stats { gap:20px; margin-top:48px; padding-top:28px; }
+    .stat-num { font-size:28px; }
+    .stat-label { font-size:11px; }
+
+    .trust-bar { gap:10px; padding:14px 20px; }
+    .trust-item { font-size:10px; }
+
+    .how-grid { gap:32px; }
+    .system-box { padding:28px 24px; }
+    .system-title { font-size:20px; margin-bottom:20px; }
+    .metric-val { font-size:18px; }
+    .metric-label { font-size:11px; }
+
+    .step { gap:16px; padding:20px 0; }
+    .step-num { font-size:36px; min-width:44px; }
+    .step-content h3 { font-size:16px; }
+
+    .services-grid { grid-template-columns:1fr; gap:16px; }
+    .service-card { padding:28px 24px; }
+
+    .cs-header { flex-direction:column; gap:12px; padding:24px 20px 20px; }
+    .cs-body { padding:20px; }
+    .cs-kpis, .cs-card-wide .cs-kpis { grid-template-columns:repeat(2,1fr); }
+    .kpi-val { font-size:20px; }
+    .kpi-label { font-size:10px; }
+    .cs-title { font-size:18px; }
+    .cs-overview { font-size:13px; }
+    .tl-text { font-size:12px; }
+
+    .diff-grid { grid-template-columns:1fr; gap:2px; }
+    .diff-item { padding:28px 24px; }
+    .diff-item h3 { font-size:16px; }
+    .diff-item h3 span { font-size:22px; }
+
+    .process-steps { grid-template-columns:1fr; gap:24px; }
+    .ps-dot { width:48px; height:48px; font-size:18px; }
+    .ps-item h4 { font-size:15px; }
+
+    .cta-section { padding:72px 20px; }
+    .cta-form input { width:100%; }
+    .cta-form .btn-primary { width:100%; justify-content:center; }
+
+    footer { padding:36px 20px; gap:20px; }
+    .logo-text { font-size:14px; }
+
+    .system-metric { flex-direction:column; align-items:flex-start; gap:4px; padding:12px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark"></div>
+    <div class="logo-text">Cedar Growth Partners<span>LinkedIn Outreach at Scale</span></div>
+  </a>
+  <ul id="nav-menu">
+    <li><a href="#how" onclick="closeMenu()">The System</a></li>
+    <li><a href="#services" onclick="closeMenu()">Services</a></li>
+    <li><a href="#case-studies" onclick="closeMenu()">Case Studies</a></li>
+    <li><a href="#process" onclick="closeMenu()">Process</a></li>
+    <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Book a Call</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Exclusive Infrastructure — Unavailable Anywhere Else</div>
+    <h1>We Send <em>30,000 LinkedIn</em><br>Messages Every Month.<br>Nobody Else Can.</h1>
+    <p class="hero-sub">Cedar Growth Partners operates a proprietary LinkedIn outreach system built on a network of 200+ real, verified accounts. The result: 30,000 targeted InMails per month — at a volume, reply rate, and positive response rate that no other outreach partner can match.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Strategy Call →</a>
+      <a href="#case-studies" class="btn-ghost">See Client Results</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">30K+</span><span class="stat-label">InMails / Month</span></div>
+      <div class="stat-item"><span class="stat-num">10%</span><span class="stat-label">Reply Rate</span></div>
+      <div class="stat-item"><span class="stat-num">35%</span><span class="stat-label">Positive Rate</span></div>
+      <div class="stat-item"><span class="stat-num">31x</span><span class="stat-label">Best Client ROI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-item">200+ Real Verified Accounts</span>
+  <span class="trust-item">30,000 InMails / Month</span>
+  <span class="trust-item">ICP-Matched Targeting</span>
+  <span class="trust-item">Full Reply Management</span>
+  <span class="trust-item">Every Major B2B Vertical</span>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-tag">The System</div>
+  <h2>The Only LinkedIn Infrastructure<br><em>Operating at This Scale</em></h2>
+  <p class="section-sub">Most outreach tools cap you at a few hundred messages per month. Our proprietary network removes that ceiling entirely — without sacrificing quality, account safety, or reply rates.</p>
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>200+ Verified Account Network</h3>
+          <p>We partner with real professionals who license us access to their established LinkedIn accounts. Real profiles, real connection history, real credibility. When a prospect receives your message, they see a real person — not a bot or a freshly created account.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>30,000 InMails Per Month</h3>
+          <p>Distributed across our network, we deliver a volume of outreach that is simply not possible through any standard LinkedIn tool or agency. That scale means faster market penetration, faster data, and faster results.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Precision ICP Targeting</h3>
+          <p>Every contact is hand-verified against your ideal customer profile — title, company size, industry, tech stack, and growth signals. Volume without targeting is noise. We combine both.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Full Reply Management & Booking</h3>
+          <p>Our team handles every response, nurtures warm leads, and passes them to your closers at the right moment. You only talk to people ready to have a real conversation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="system-box">
+      <div class="system-title">Monthly Campaign Snapshot</div>
+      <div class="system-metric"><span class="metric-label">Total InMails / Month</span><span class="metric-val">30,000+</span></div>
+      <div class="system-metric"><span class="metric-label">Accounts in Network</span><span class="metric-val">200+</span></div>
+      <div class="system-metric"><span class="metric-label">Average Reply Rate</span><span class="metric-val">10%</span></div>
+      <div class="system-metric"><span class="metric-label">Positive Response Rate</span><span class="metric-val">30–40%</span></div>
+      <div class="system-metric"><span class="metric-label">Best Client ROI</span><span class="metric-val">31x</span></div>
+      <div class="system-metric"><span class="metric-label">Account Type</span><span class="metric-val">Real Humans</span></div>
+      <div class="badge">Proprietary System — Not Available Anywhere Else</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Offer</div>
+  <h2>A Full Outbound Engine<br><em>Built for B2B</em></h2>
+  <p class="section-sub">SaaS, manufacturing, financial services, agencies, brokerage — we've driven pipeline across every major B2B vertical.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📬</div>
+      <h3>LinkedIn InMail Campaigns</h3>
+      <p>Our core offering. 30,000+ targeted InMails per month through our verified account network. Sequence writing, reply handling, and call booking all included.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3>ICP Research & List Building</h3>
+      <p>We build your prospect list from real data signals — job title, company size, funding stage, tech stack, hiring velocity. No recycled databases, no stale contacts.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Full Reply Management</h3>
+      <p>Our team handles every response, nurtures warm leads, and passes them to your closers at the right moment. You only talk to people ready to engage.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Live Reporting Dashboard</h3>
+      <p>Full transparency — every InMail sent, reply received, and call booked tracked in real time. Weekly reviews with your account manager included.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Business Brokerage Outreach</h3>
+      <p>Specialized LinkedIn campaigns to identify motivated sellers and qualified buyers — generating millions in deal pipeline for brokers and M&A advisors.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Multi-Channel Add-On</h3>
+      <p>Layer cold email on top of LinkedIn for maximum market penetration. Both channels managed under one unified strategy and reporting dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="case-studies" id="case-studies">
+  <div class="section-tag">Client Results</div>
+  <h2>Real Campaigns.<br><em>Verified Results.</em></h2>
+  <p class="section-sub" style="margin-bottom:48px;">Every result below came from a real campaign. Every testimonial is on record.</p>
+
+  <div class="cs-grid">
+
+    <!-- OmniPACS -->
+    <div class="cs-card">
+      <div class="cs-header">
+        <div>
+          <div class="cs-client">OmniPACS</div>
+          <div class="cs-title">Medical Imaging SaaS<br>8 New Clients — Including Their Largest Ever</div>
+        </div>
+        <div class="cs-industry">HealthTech / SaaS</div>
+      </div>
+      <div class="cs-body">
+        <p class="cs-overview">OmniPACS delivers cloud-based medical imaging for radiology practices and healthcare groups. Before Cedar, they were entirely referral-dependent with no repeatable outbound motion. We launched a LinkedIn InMail campaign targeting healthcare executives and practice managers, leading with HIPAA compliance and cost-savings in imaging workflows.</p>
+        <div class="cs-kpis">
+          <div class="kpi"><span class="kpi-val">8</span><span class="kpi-label">New Clients</span></div>
+          <div class="kpi"><span class="kpi-val">14x</span><span class="kpi-label">ROI</span></div>
+          <div class="kpi"><span class="kpi-val">#1</span><span class="kpi-label">Largest Client of 60+</span></div>
+          <div class="kpi"><span class="kpi-val">InMail</span><span class="kpi-label">Primary Channel</span></div>
+        </div>
+        <div class="cs-timeline">
+          <h4>Campaign Breakdown</h4>
+          <div class="timeline-row"><span class="tl-week">Channel</span><span class="tl-text">LinkedIn InMail through Cedar's verified account network, supported by a multi-domain private email infrastructure.</span></div>
+          <div class="timeline-row"><span class="tl-week">Targeting</span><span class="tl-text">Healthcare executives, radiology practice managers, and medical group administrators across the US.</span></div>
+          <div class="timeline-row"><span class="tl-week">Angle</span><span class="tl-text">Led with HIPAA compliance, imaging workflow cost-savings, and cloud migration speed vs. legacy PACS systems.</span></div>
+          <div class="timeline-row"><span class="tl-week">Outcome</span><span class="tl-text">8 new clients acquired — including OmniPACS's highest-paying account out of their entire 60+ client base. 14x ROI on the campaign investment.</span></div>
+        </div>
+        <div class="cs-quote">
+          <p>"In our time working with Sami he could be best described as smart, effective and a true professional. Since we began with him he has delivered us quality leads, and we have built a truly virtuous relationship that we hope to continue."</p>
+          <cite>— Francisco Perin, Co-Founder @ OmniPACS</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firelink -->
+    <div class="cs-card">
+      <div class="cs-header">
+        <div>
+          <div class="cs-client">Firelink Automations</div>
+          <div class="cs-title">AI Workflow Agency<br>36 Meetings & 4 Clients in 30 Days</div>
+        </div>
+        <div class="cs-industry">AI / Automation</div>
+      </div>
+      <div class="cs-body">
+        <p class="cs-overview">Firelink builds AI-driven workflow automations for SMBs. Before Cedar, their sales cycle was slow and unpredictable — fully referral dependent. We built and launched a campaign within 2 weeks targeting SaaS founders and operations leaders, positioning Firelink around unlocking hidden revenue through back-office automation.</p>
+        <div class="cs-kpis">
+          <div class="kpi"><span class="kpi-val">36</span><span class="kpi-label">Meetings / Month</span></div>
+          <div class="kpi"><span class="kpi-val">4</span><span class="kpi-label">Clients Closed</span></div>
+          <div class="kpi"><span class="kpi-val">31x</span><span class="kpi-label">ROI</span></div>
+          <div class="kpi"><span class="kpi-val">2 Weeks</span><span class="kpi-label">Launch Time</span></div>
+        </div>
+        <div class="cs-timeline">
+          <h4>Campaign Breakdown</h4>
+          <div class="timeline-row"><span class="tl-week">Channel</span><span class="tl-text">LinkedIn InMail with a custom campaign tracking dashboard built specifically for the engagement.</span></div>
+          <div class="timeline-row"><span class="tl-week">Targeting</span><span class="tl-text">SaaS founders and operations leaders at service businesses actively hiring — a strong signal for back-office pain.</span></div>
+          <div class="timeline-row"><span class="tl-week">Angle</span><span class="tl-text">"Automating back-office tasks to unlock hidden revenue" — led with a specific dollar estimate rather than a generic efficiency pitch.</span></div>
+          <div class="timeline-row"><span class="tl-week">Outcome</span><span class="tl-text">36 meetings in 30 days, 4 clients closed, 31x ROI. Firelink had to temporarily pause outreach because they couldn't handle the volume of meetings.</span></div>
+        </div>
+        <div class="cs-quote">
+          <p>"We worked with other outbound partners before and results were always lackluster. Sami and his team were delivering leads from the first week, and it quickly got to the point where we had to pause outreach because we couldn't handle the meetings. Couldn't recommend more."</p>
+          <cite>— Musa, Founder @ Firelink Automations</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jawstec -->
+    <div class="cs-card">
+      <div class="cs-header">
+        <div>
+          <div class="cs-client">Jawstec</div>
+          <div class="cs-title">3D Printing Manufacturer<br>$1.8M Pipeline from a Single Campaign</div>
+        </div>
+        <div class="cs-industry">Manufacturing / Industrial</div>
+      </div>
+      <div class="cs-body">
+        <p class="cs-overview">Jawstec provides industrial-grade 3D printing and had worked with Tesla, BMW, Delta, and Amazon — but had no consistent outbound channel to reach new buyers. We ran a multi-channel campaign (LinkedIn InMail + cold email) targeting engineering directors and procurement managers at $10M+ manufacturers, leading with their blue-chip client roster as the primary trust anchor.</p>
+        <div class="cs-kpis">
+          <div class="kpi"><span class="kpi-val">37</span><span class="kpi-label">Leads Generated</span></div>
+          <div class="kpi"><span class="kpi-val">8</span><span class="kpi-label">Meetings Booked</span></div>
+          <div class="kpi"><span class="kpi-val">$1.8M</span><span class="kpi-label">Qualified Pipeline</span></div>
+          <div class="kpi"><span class="kpi-val">Multi</span><span class="kpi-label">Channel</span></div>
+        </div>
+        <div class="cs-timeline">
+          <h4>Campaign Breakdown</h4>
+          <div class="timeline-row"><span class="tl-week">Channel</span><span class="tl-text">LinkedIn InMail + cold email run concurrently — coordinated under one strategy with unified tracking.</span></div>
+          <div class="timeline-row"><span class="tl-week">Targeting</span><span class="tl-text">Engineering directors and procurement managers at manufacturing and design firms with $10M+ in annual revenue.</span></div>
+          <div class="timeline-row"><span class="tl-week">Angle</span><span class="tl-text">Led with Tesla, BMW, Delta, and Amazon as social proof. Emphasized time-to-market speed and cost-efficiency of additive manufacturing over traditional methods.</span></div>
+          <div class="timeline-row"><span class="tl-week">Outcome</span><span class="tl-text">37 qualified leads and 8 meetings from a single lower-volume pilot campaign — generating $1.8M in qualified pipeline.</span></div>
+        </div>
+        <div class="cs-quote">
+          <p>"The campaign gave us direct access to procurement decision-makers we'd struggled to reach for years. The pipeline it opened has been transformational for our business development."</p>
+          <cite>— Oscar Klassen, Founder @ Jawstec</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dualist -->
+    <div class="cs-card">
+      <div class="cs-header">
+        <div>
+          <div class="cs-client">Dualist Social</div>
+          <div class="cs-title">TikTok UGC Agency<br>Tripled Monthly Revenue in 45 Days</div>
+        </div>
+        <div class="cs-industry">Marketing / UGC</div>
+      </div>
+      <div class="cs-body">
+        <p class="cs-overview">Dualist Social was plateaued at $6K/month and struggling to land larger retainers. We identified an untested vertical — law practices and corporate businesses — and repositioned Dualist as a revenue-performance growth partner for UGC. Within 45 days they closed their biggest client ever and tripled their monthly run rate.</p>
+        <div class="cs-kpis">
+          <div class="kpi"><span class="kpi-val">$12K/mo</span><span class="kpi-label">Client Landed</span></div>
+          <div class="kpi"><span class="kpi-val">45 Days</span><span class="kpi-label">Time to Close</span></div>
+          <div class="kpi"><span class="kpi-val">3x</span><span class="kpi-label">Revenue Growth</span></div>
+          <div class="kpi"><span class="kpi-val">$18K/mo</span><span class="kpi-label">New Run Rate</span></div>
+        </div>
+        <div class="cs-timeline">
+          <h4>Campaign Breakdown</h4>
+          <div class="timeline-row"><span class="tl-week">Channel</span><span class="tl-text">LinkedIn InMail + multi-domain private email setup for maximum deliverability across both channels.</span></div>
+          <div class="timeline-row"><span class="tl-week">Targeting</span><span class="tl-text">Law practices and corporate businesses — a vertical Dualist had never tested, identified by Cedar as an underserved opportunity for UGC.</span></div>
+          <div class="timeline-row"><span class="tl-week">Angle</span><span class="tl-text">Positioned UGC as a measurable revenue lever rather than a content production service — tied directly to growth outcomes.</span></div>
+          <div class="timeline-row"><span class="tl-week">Outcome</span><span class="tl-text">$12K/month client landed in 45 days. Run rate scaled from $6K → $18K/month — a 3x increase in monthly recurring revenue.</span></div>
+        </div>
+        <div class="cs-quote">
+          <p>"Cedar opened up a market we hadn't even considered. We went from chasing small retainers to closing our biggest deal ever in under two months."</p>
+          <cite>— Founder, Dualist Social</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hedgestone FULL WIDTH -->
+    <div class="cs-card cs-card-wide">
+      <div class="cs-header">
+        <div>
+          <div class="cs-client">Hedgestone — Business Brokerage</div>
+          <div class="cs-title">40+ Qualified Seller Calls Booked — $3M+ in Deal Pipeline from LinkedIn InMail</div>
+        </div>
+        <div class="cs-industry">M&A / Brokerage</div>
+      </div>
+      <div class="cs-body">
+        <p class="cs-overview">Hedgestone is a business brokerage firm specializing in acquisitions in the $500K–$10M revenue range. Rather than relying on inbound leads or traditional broker marketing, they engaged Cedar to run a proactive LinkedIn InMail campaign targeting business owners who might be open to selling. The consultative, no-pressure approach — centered on exit planning and connecting owners to a network of serious buyers — generated 40+ qualified seller calls and over $3 million in deal pipeline from a single campaign cycle.</p>
+        <div class="cs-kpis">
+          <div class="kpi"><span class="kpi-val">40+</span><span class="kpi-label">Qualified Seller Calls</span></div>
+          <div class="kpi"><span class="kpi-val">$3M+</span><span class="kpi-label">Deal Pipeline Added</span></div>
+          <div class="kpi"><span class="kpi-val">$500K–$10M</span><span class="kpi-label">Target Business Size</span></div>
+          <div class="kpi"><span class="kpi-val">LinkedIn</span><span class="kpi-label">Primary Channel</span></div>
+          <div class="kpi"><span class="kpi-val">1 Cycle</span><span class="kpi-label">Campaign Window</span></div>
+        </div>
+        <div class="cs-timeline">
+          <h4>Campaign Breakdown</h4>
+          <div class="timeline-row"><span class="tl-week">Channel</span><span class="tl-text">LinkedIn InMail campaign through Cedar's verified account network. Every reply managed in-house — qualified seller conversations passed directly to Hedgestone's advisors.</span></div>
+          <div class="timeline-row"><span class="tl-week">Targeting</span><span class="tl-text">Owners and founders of established private businesses in the $500K–$10M revenue range, identified using LinkedIn professional data and company-level signals.</span></div>
+          <div class="timeline-row"><span class="tl-week">Angle</span><span class="tl-text">Consultative messaging centered on exit planning and access to a network of serious, vetted buyers — positioned as a resource, not a pitch. This approach generated far higher engagement than traditional brokerage outreach.</span></div>
+          <div class="timeline-row"><span class="tl-week">Outcome</span><span class="tl-text">40+ qualified seller calls booked. Over $3M in deal pipeline generated in a single campaign cycle — demonstrating that the Cedar LinkedIn system is equally effective for high-trust, high-ticket conversations outside of traditional B2B sales.</span></div>
+        </div>
+        <div class="cs-quote">
+          <p>LinkedIn InMail — at volume, through verified accounts, with the right consultative messaging — surfaces motivated sellers that no traditional brokerage channel reaches. The pipeline generated in one cycle exceeded what conventional marketing produced in a full year.</p>
+          <cite>— Campaign Review, Hedgestone x Cedar Growth Partners</cite>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+<section>
+  <div class="section-tag">Why Cedar</div>
+  <h2>What Makes This<br><em>Different</em></h2>
+  <p class="section-sub">Volume alone doesn't win. Volume plus verified accounts plus precision targeting plus tested copy — that's the formula.</p>
+  <div class="diff-grid">
+    <div class="diff-item">
+      <h3><span>30K</span> InMails Every Month</h3>
+      <p>No other outreach partner operates at this volume on LinkedIn. Standard tools cap individual accounts at 100–150 messages per month. Our 200+ account network removes that ceiling entirely — giving you market penetration speed that's simply not possible any other way.</p>
+    </div>
+    <div class="diff-item">
+      <h3><span>10%</span> Average Reply Rate</h3>
+      <p>Industry average for cold outreach sits around 2–4%. Our 10% average is driven by account credibility, sharp ICP targeting, and copy that opens conversations rather than pitching on message one. Every message comes from a real, established profile — and prospects respond accordingly.</p>
+    </div>
+    <div class="diff-item">
+      <h3><span>35%</span> Positive Response Rate</h3>
+      <p>Of everyone who replies, roughly 1 in 3 is genuinely interested. That ratio reflects how precisely we build lists — qualification happens at the prospecting stage, not after the fact. We don't count "not interested" as a win, and our positive rate reflects that standard.</p>
+    </div>
+    <div class="diff-item">
+      <h3><span>Real</span> Accounts — Always</h3>
+      <p>Every message sent through our network comes from a real LinkedIn account owned by a real professional. No fake profiles, no scrapers, no newly created throwaway accounts. That authenticity is what drives our reply rates — and it's something no automation tool can replicate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-tag">Working With Us</div>
+  <h2>First Qualified Call<br><em>Within 10 Days</em></h2>
+  <p class="section-sub">We move fast. Most clients have qualified conversations on the calendar within two weeks of signing.</p>
+  <div class="process-steps">
+    <div class="ps-item"><div class="ps-dot">1</div><h4>Strategy Call</h4><p>Define ICP, ideal buyer, messaging angles, and what "qualified" means for your team.</p></div>
+    <div class="ps-item"><div class="ps-dot">2</div><h4>List Build</h4><p>We research and verify your full prospect list. No recycled data, no bad contacts.</p></div>
+    <div class="ps-item"><div class="ps-dot">3</div><h4>Copy & Approval</h4><p>We write conversion-tested sequences. You review and approve before anything goes live.</p></div>
+    <div class="ps-item"><div class="ps-dot">4</div><h4>Launch</h4><p>30,000+ InMails per month distributed across our verified account network.</p></div>
+    <div class="ps-item"><div class="ps-dot">5</div><h4>Calls Delivered</h4><p>We manage every reply and book qualified prospects directly to your calendar.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-tag">Get Started</div>
+  <h2>Let's Fill Your<br><em>Pipeline.</em></h2>
+  <p class="section-sub">Book a 30-minute strategy call. No pitch decks, no fluff — just a direct conversation about what results look like for your business.</p>
+  <div class="cta-form">
+    <input type="text" placeholder="Your name" />
+    <input type="email" placeholder="Work email" />
+    <input type="text" placeholder="Company name" />
+    <a href="#" class="btn-primary">Book Your Strategy Call →</a>
+  </div>
+  <p style="font-size:13px;color:var(--gray);margin-top:20px;position:relative;">30 minutes. No obligation. We'll tell you exactly what to expect.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="logo-mark"></div>
+    <div class="logo-text">Cedar Growth Partners<span>LinkedIn Outreach at Scale</span></div>
+  </div>
+  <p>© 2025 Cedar Growth Partners. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('nav-menu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.toggle('mobile-open');
+    btn.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('nav-menu').classList.remove('mobile-open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  // Close menu when clicking outside
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('nav');
+    if (!nav.contains(e.target)) closeMenu();
+  });
+</script>
+</body>
+</html>
